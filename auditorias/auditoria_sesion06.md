@@ -82,8 +82,20 @@ const char *nombre_tipo(Tipo t) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
+**Salida del harness (artesano e IA):** 
+```
+=== AUDITORIA SESION 06 - Tabla de compatibilidad de tipos ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] compatible(INT,INT)                esperado: 1            obtenido: 1            OK
+[ 2] compatible(FLOAT,INT)              esperado: 1            obtenido: 1            OK
+[ 3] compatible(INT,FLOAT)              esperado: 0            obtenido: 0            OK
+[ 4] compatible(INT,ERROR)              esperado: 0            obtenido: 0            OK
+[ 5] nombre_tipo(INT)                   esperado: int          obtenido: int          OK
+[ 6] nombre_tipo(ERROR)                 esperado: error        obtenido: error        OK
 
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion06.md
+```
 **Nota sobre accesos fuera de límites:** en mi versión no hay arreglos, así que no hay
 riesgo. En la versión de la IA el arreglo de nombres sí se puede salir de límites con
 un valor inválido (ver el reporte crítico). El harness no lo prueba, por eso salió en
