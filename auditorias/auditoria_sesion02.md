@@ -113,8 +113,20 @@ void liberar_lista(NodoToken *cabeza) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
+**Salida del harness (artesano e IA)
+```
+=== AUDITORIA SESION 02 - Lista enlazada de tokens en heap ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] agregar_token(NULL,"if")           esperado: if           obtenido: if           OK
+[ 2] contar_tokens(3 tokens)            esperado: 3            obtenido: 3            OK
+[ 3] orden: segundo token               esperado: dos          obtenido: dos          OK
+[ 4] ultimo->siguiente == NULL          esperado: 1            obtenido: 1            OK
+[ 5] contar_tokens(NULL)                esperado: 0            obtenido: 0            OK
+[ 6] liberar_lista(NULL)                esperado: sin crash    obtenido: sin crash    OK
 
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion02.md
+```
 **Complejidad:** `agregar_token` es O(n) porque recorre toda la lista hasta el final;
 `contar_tokens` es O(n); `liberar_lista` es O(n). El espacio extra es O(1) por llamada
 (solo un nodo nuevo en `agregar_token`).
