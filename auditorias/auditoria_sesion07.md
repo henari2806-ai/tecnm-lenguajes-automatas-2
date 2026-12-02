@@ -108,8 +108,20 @@ int evaluar(ASTNode *n, int *error) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
+**Salida del harness (artesano e IA):** 
+```
+=== AUDITORIA SESION 07 - Evaluador recursivo con deteccion de errores ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] (2+3)*4                            esperado: 20           obtenido: 20           OK
+[ 2] 7/0 -> error 1                     esperado: 1            obtenido: 1            OK
+[ 3] 7%0 -> error 1                     esperado: 1            obtenido: 1            OK
+[ 4] arbol NULL -> error 2              esperado: 2            obtenido: 2            OK
+[ 5] 10-2-3                             esperado: 5            obtenido: 5            OK
+[ 6] (8/2)+1                            esperado: 5            obtenido: 5            OK
 
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion07.md
+```
 **Complejidad:** `evaluar` visita cada nodo una vez, así que es O(n) en el número de
 nodos. El espacio extra es O(h) por la pila de la recursión, con h la altura del árbol.
 No usa memoria dinámica, por eso no hay fugas.
