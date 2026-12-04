@@ -46,6 +46,21 @@
 * [ ] No existen accesos fuera de límites ni *Memory Leaks*.
 * [ ] La complejidad teórica coincide con la implementada.
 
+**Salida del harness (artesano e IA):**
+```text
+=== AUDITORIA SESION 10 - Mini-evaluador de expresiones (Hito 1) ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] "2+3*4"                            esperado: 14           obtenido: 14           OK
+[ 2] "(2+3)*4"                          esperado: 20           obtenido: 20           OK
+[ 3] "10/0" -> error 1                  esperado: 1            obtenido: 1            OK
+[ 4] "2+" -> error 2                    esperado: 2            obtenido: 2            OK
+[ 5] "  7 "                             esperado: 7            obtenido: 7            OK
+[ 6] "5-10"                             esperado: -5           obtenido: -5           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion10.md
+```
+
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 
