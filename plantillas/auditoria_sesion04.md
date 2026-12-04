@@ -46,6 +46,21 @@
 * [ ] No existen accesos fuera de límites ni *Memory Leaks*.
 * [ ] La complejidad teórica coincide con la implementada.
 
+**Salida del harness (artesano e IA):**
+```text
+=== AUDITORIA SESION 04 - Nodo binario de AST ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] evaluar(nodo 42)                   esperado: 42           obtenido: 42           OK
+[ 2] evaluar(3+5*2)                     esperado: 13           obtenido: 13           OK
+[ 3] hijo izquierdo de (* 5 2)          esperado: 5            obtenido: 5            OK
+[ 4] operador guardado                  esperado: *            obtenido: *            OK
+[ 5] evaluar(NULL)                      esperado: -1           obtenido: -1           OK
+[ 6] evaluar(10-4)                      esperado: 6            obtenido: 6            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion04.md
+```
+
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 
