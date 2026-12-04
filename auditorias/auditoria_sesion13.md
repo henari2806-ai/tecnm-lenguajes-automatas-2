@@ -106,15 +106,15 @@ const char *buscar(const Ambito *ambito, const char *nombre) {
 * [x] La complejidad teórica coincide con la implementada.
 
 **Salida del harness (artesano e IA):**
-```
-=== AUDITORIA SESION 13 - Tabla hash con encadenamiento ===
+```text
+=== AUDITORIA SESION 13 - Pila de ambitos y busqueda jerarquica ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] hash_djb2("")                      esperado: 5381         obtenido: 5381         OK
-[ 2] hash_djb2("abc")                   esperado: 193485963    obtenido: 193485963    OK
-[ 3] insertar x dos veces               esperado: 0            obtenido: 0            OK
-[ 4] dos claves, una cubeta             esperado: 2            obtenido: 2            OK
-[ 5] offset de beta en cadena           esperado: 4            obtenido: 4            OK
-[ 6] insertar en tabla NULL             esperado: -1           obtenido: -1           OK
+[ 1] declarar(&g, "x")                  esperado: 1            obtenido: 1            OK
+[ 2] buscar en el mismo ambito          esperado: global       obtenido: global       OK
+[ 3] buscar subiendo al padre           esperado: global       obtenido: global       OK
+[ 4] shadowing en el hijo               esperado: bloque       obtenido: bloque       OK
+[ 5] tres niveles hasta la raiz         esperado: raiz         obtenido: raiz         OK
+[ 6] nombre no declarado                esperado: (nulo)       obtenido: (nulo)       OK
 
 RESULTADO: 6/6 pruebas superadas
 TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion13.md

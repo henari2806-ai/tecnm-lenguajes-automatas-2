@@ -116,18 +116,18 @@ int insertar_simbolo(Simbolo *tabla[], unsigned int cubetas, const char *nombre,
 * [x] La complejidad teórica coincide con la implementada.
 
 **Salida del harness (artesano e IA):**
-```
-=== AUDITORIA SESION 10 - Mini-evaluador de expresiones (Hito 1) ===
+```text
+=== AUDITORIA SESION 11 - Tabla hash con encadenamiento ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] "2+3*4"                            esperado: 14           obtenido: 14           OK
-[ 2] "(2+3)*4"                          esperado: 20           obtenido: 20           OK
-[ 3] "10/0" -> error 1                  esperado: 1            obtenido: 1            OK
-[ 4] "2+" -> error 2                    esperado: 2            obtenido: 2            OK
-[ 5] "  7 "                             esperado: 7            obtenido: 7            OK
-[ 6] "5-10"                             esperado: -5           obtenido: -5           OK
+[ 1] hash_djb2("")                      esperado: 5381         obtenido: 5381         OK
+[ 2] hash_djb2("abc")                   esperado: 193485963    obtenido: 193485963    OK
+[ 3] insertar x dos veces               esperado: 0            obtenido: 0            OK
+[ 4] dos claves, una cubeta             esperado: 2            obtenido: 2            OK
+[ 5] offset de beta en cadena           esperado: 4            obtenido: 4            OK
+[ 6] insertar en tabla NULL             esperado: -1           obtenido: -1           OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion10.md
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion11.md
 ```
 **Salida del esqueleto antes de implementar:** (pegar aquí la salida con `FALLA` que
 dio la primera ejecución, antes de escribir el código).

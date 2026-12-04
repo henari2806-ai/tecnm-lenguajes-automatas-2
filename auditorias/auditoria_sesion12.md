@@ -108,18 +108,18 @@ int asignar_offset(Simbolo *simbolo, int cursor) {
 * [x] La complejidad teórica coincide con la implementada.
 
 **Salida del harness (artesano e IA):**
-```
-=== AUDITORIA SESION 11 - Tabla hash con encadenamiento ===
+```text
+=== AUDITORIA SESION 12 - Registro de simbolo y offsets alineados ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] hash_djb2("")                      esperado: 5381         obtenido: 5381         OK
-[ 2] hash_djb2("abc")                   esperado: 193485963    obtenido: 193485963    OK
-[ 3] insertar x dos veces               esperado: 0            obtenido: 0            OK
-[ 4] dos claves, una cubeta             esperado: 2            obtenido: 2            OK
-[ 5] offset de beta en cadena           esperado: 4            obtenido: 4            OK
-[ 6] insertar en tabla NULL             esperado: -1           obtenido: -1           OK
+[ 1] ancho_de_tipo("int")               esperado: 4            obtenido: 4            OK
+[ 2] ancho_de_tipo("double")            esperado: 8            obtenido: 8            OK
+[ 3] int en cursor 0                    esperado: 4            obtenido: 4            OK
+[ 4] char e int: offset de b            esperado: 4            obtenido: 4            OK
+[ 5] double desde cursor 4              esperado: 8            obtenido: 8            OK
+[ 6] registro NULL                      esperado: -1           obtenido: -1           OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion11.md
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion12.md
 ```
 **Memory leaks:** ninguna de las dos versiones usa malloc, así que no hay nada que
 liberar. La tabla de la IA es un arreglo fijo y el ciclo se detiene en su tamaño.
