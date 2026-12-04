@@ -113,20 +113,18 @@ int diagnosticar_retorno(const char *tipo_funcion, const char *tipo_expresion, i
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):**
-```text
-=== AUDITORIA SESION 17 - Validacion de retornos y rutas ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] int con int y dos rutas            esperado: 0            obtenido: 0            OK
-[ 2] void devuelve valor                esperado: 1            obtenido: 1            OK
-[ 3] ruta sin retorno                   esperado: 2            obtenido: 2            OK
-[ 4] double acepta int                  esperado: 0            obtenido: 0            OK
-[ 5] int no acepta double               esperado: 1            obtenido: 1            OK
-[ 6] cero rutas de ejecucion            esperado: -1           obtenido: -1           OK
+**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
 
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion17.md
-```
+**Memory leaks:** ninguna de las dos versiones usa malloc ni arreglos, solo comparaciones
+de texto y enteros, así que no hay nada que liberar ni salirse de límites.
+
+**Nota sobre los conteos:** el harness nunca manda `rutas_con_return` negativo ni mayor que
+`rutas_totales`, por eso la versión de la IA sale en verde. Con esos datos da un
+diagnóstico equivocado (ver el reporte crítico).
+
+**Complejidad:** `diagnosticar_retorno` hace un número fijo de comparaciones, así que es
+O(1) respecto a las rutas. Cada `strcmp` cuesta O(L) con L el largo del nombre del tipo,
+que es muy corto. El espacio extra es O(1).
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*

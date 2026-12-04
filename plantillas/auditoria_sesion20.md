@@ -108,20 +108,19 @@ int contar_visibles(const Ambito *actual) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):**
-```text
-=== AUDITORIA SESION 20 - Resolucion de nombres y visibilidad ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] nombre en el ambito actual         esperado: 0            obtenido: 0            OK
-[ 2] nombre dos niveles arriba          esperado: 2            obtenido: 2            OK
-[ 3] shadowing gana el interno          esperado: 0            obtenido: 0            OK
-[ 4] nombre no visible                  esperado: -1           obtenido: -1           OK
-[ 5] visibles sin repetir               esperado: 3            obtenido: 3            OK
-[ 6] ambito NULL                        esperado: -2           obtenido: -2           OK
+**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
 
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion20.md
-```
+**Memory leaks:** ninguna de las dos versiones usa malloc, los ámbitos viven en la pila del
+harness, así que no hay nada que liberar.
+
+**Nota sobre el crash:** el harness solo manda un ámbito NULL a `profundidad_de` y nunca a
+`contar_visibles`, y todos sus símbolos son literales válidos. Por eso la versión de la IA
+sale en verde, pero falla con otros datos (ver el reporte crítico).
+
+**Complejidad:** `profundidad_de` recorre como máximo d ámbitos con k símbolos cada uno,
+así que es O(d·k). `contar_visibles` llama a `profundidad_de` por cada símbolo, por lo que
+queda en O((d·k)²). Como k ≤ 8 y los ámbitos anidados son pocos, es chico en la práctica.
+El espacio extra es O(1) porque todo son ciclos y no hay recursión.
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*

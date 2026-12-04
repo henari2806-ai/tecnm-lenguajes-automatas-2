@@ -46,23 +46,6 @@
 * [ ] No existen accesos fuera de límites ni *Memory Leaks*.
 * [ ] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):**
-```text
-=== AUDITORIA SESION 05 - Recorrido postorden y RPN ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] hoja 42                            esperado: 42           obtenido: 42           OK
-[ 2] 3+(5*2)                            esperado: 3 5 2 * +    obtenido: 3 5 2 * +    OK
-[ 3] arbol NULL                         esperado:              obtenido:              OK
-[ 4] (1+2)*(3+4)
-     esperado: 1 2 + 3 4 + *
-     obtenido: 1 2 + 3 4 + *
-     -> OK
-[ 5] 8-3                                esperado: 8 3 -        obtenido: 8 3 -        OK
-
-RESULTADO: 5/5 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion05.md
-```
-
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 

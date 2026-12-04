@@ -46,21 +46,6 @@
 * [ ] No existen accesos fuera de límites ni *Memory Leaks*.
 * [ ] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):**
-```text
-=== AUDITORIA SESION 08 - Reglas de promocion y perdida ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] promover(CHAR,INT)                 esperado: int          obtenido: int          OK
-[ 2] promover(INT,FLOAT)                esperado: float        obtenido: float        OK
-[ 3] promover(FLOAT,FLOAT)              esperado: float        obtenido: float        OK
-[ 4] promover(ERROR,INT)                esperado: error        obtenido: error        OK
-[ 5] hay_perdida(CHAR,INT)              esperado: 1            obtenido: 1            OK
-[ 6] hay_perdida(INT,CHAR)              esperado: 0            obtenido: 0            OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion08.md
-```
-
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 

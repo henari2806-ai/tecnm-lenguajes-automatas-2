@@ -46,21 +46,6 @@
 * [ ] No existen accesos fuera de límites ni *Memory Leaks*.
 * [ ] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):**
-```text
-=== AUDITORIA SESION 03 - Archivos: escribir y contar lineas ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] escribir_texto(...)==0             esperado: 0            obtenido: 0            OK
-[ 2] contar_lineas(3 lineas)            esperado: 3            obtenido: 3            OK
-[ 3] contar_lineas(sin salto final)     esperado: 2            obtenido: 2            OK
-[ 4] contar_lineas(archivo vacio)       esperado: 0            obtenido: 0            OK
-[ 5] contar_lineas(inexistente)         esperado: -1           obtenido: -1           OK
-[ 6] escribir_texto(ruta invalida)      esperado: -1           obtenido: -1           OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion03.md
-```
-
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 

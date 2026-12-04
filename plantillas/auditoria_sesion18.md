@@ -108,20 +108,19 @@ int indice_en_rango(int indice, int elementos) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):**
-```text
-=== AUDITORIA SESION 18 - Tamano de arreglo y limites ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] int[10]                            esperado: 40           obtenido: 40           OK
-[ 2] double[3]                          esperado: 24           obtenido: 24           OK
-[ 3] int[-4]                            esperado: -1           obtenido: -1           OK
-[ 4] indice 0 de 5                      esperado: 1            obtenido: 1            OK
-[ 5] indice 5 de 5                      esperado: 0            obtenido: 0            OK
-[ 6] indice negativo                    esperado: 0            obtenido: 0            OK
+**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
 
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion18.md
-```
+**Memory leaks:** ninguna de las dos versiones usa malloc, solo cálculos con enteros y
+una tabla fija, así que no hay nada que liberar. La tabla de la IA se recorre con su
+propio tamaño, por eso no se sale de límites.
+
+**Nota sobre el crash:** el harness nunca manda un tipo NULL ni un número negativo de
+elementos a `indice_en_rango`, por eso la versión de la IA sale en verde. Con esos datos
+falla (ver el reporte crítico).
+
+**Complejidad:** `bytes_arreglo` compara contra 6 nombres fijos y hace una multiplicación,
+así que es O(1) (cada `strcmp` cuesta O(L) con L el largo del nombre del tipo).
+`indice_en_rango` es una comparación, O(1). El espacio extra es O(1).
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*

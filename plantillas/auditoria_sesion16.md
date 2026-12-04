@@ -87,20 +87,18 @@ int verificar_llamada(const Funcion *catalogo, int total, const char *nombre, in
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):**
-```text
-=== AUDITORIA SESION 16 - Registro de prototipos y aridad ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] suma con 3 argumentos              esperado: 1            obtenido: 1            OK
-[ 2] suma con 2 argumentos              esperado: 0            obtenido: 0            OK
-[ 3] suma con 4 argumentos              esperado: 0            obtenido: 0            OK
-[ 4] funcion no registrada              esperado: -1           obtenido: -1           OK
-[ 5] main sin argumentos                esperado: 1            obtenido: 1            OK
-[ 6] nombre NULL                        esperado: -1           obtenido: -1           OK
+**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
 
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion16.md
-```
+**Memory leaks:** ninguna de las dos versiones usa malloc, el catálogo vive en la pila del
+harness, así que no hay nada que liberar.
+
+**Nota sobre el crash:** el harness solo manda catálogos con nombres válidos y nunca una
+aridad negativa en una función que sí existe, por eso la versión de la IA sale en verde.
+Con esos casos se equivoca o se cae (ver el reporte crítico).
+
+**Complejidad:** `verificar_llamada` recorre el catálogo una vez, así que es O(n) con n el
+número de firmas, y cada comparación con `strcmp` cuesta O(L) con L el largo del nombre.
+El espacio extra es O(1).
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*

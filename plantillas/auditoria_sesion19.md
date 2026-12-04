@@ -46,21 +46,6 @@
 * [ ] No existen accesos fuera de límites ni *Memory Leaks*.
 * [ ] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):**
-```text
-=== AUDITORIA SESION 19 - Offsets de miembros y tamano de struct ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] struct char e int: b               esperado: 4            obtenido: 4            OK
-[ 2] struct de tres campos: c           esperado: 8            obtenido: 8            OK
-[ 3] tamano total con padding           esperado: 12           obtenido: 12           OK
-[ 4] double seguido de char             esperado: 16           obtenido: 16           OK
-[ 5] miembro inexistente                esperado: -1           obtenido: -1           OK
-[ 6] struct sin campos                  esperado: 0            obtenido: 0            OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion19.md
-```
-
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 
