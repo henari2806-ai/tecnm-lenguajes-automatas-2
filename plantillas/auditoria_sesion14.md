@@ -97,19 +97,20 @@ int usar(const Tabla *tabla, const char *nombre) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
+**Salida del harness (artesano e IA):**
+```text
+=== AUDITORIA SESION 14 - Declaracion previa y redeclaracion ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] usar sin declarar                  esperado: 0            obtenido: 0            OK
+[ 2] usar despues de declarar           esperado: 1            obtenido: 1            OK
+[ 3] redeclarar el mismo nombre         esperado: 0            obtenido: 0            OK
+[ 4] total tras redeclarar              esperado: 1            obtenido: 1            OK
+[ 5] prefijo no es el mismo nombre      esperado: 0            obtenido: 0            OK
+[ 6] declarar nombre vacio              esperado: -1           obtenido: -1           OK
 
-**Memory leaks:** ninguna de las dos versiones usa malloc, la tabla vive en la pila del
-harness, así que no hay nada que liberar.
-
-**Nota sobre el crash:** el harness siempre manda una tabla válida y nombres válidos a
-`usar`, por eso la versión de la IA sale en verde. Con un puntero NULL sí se cae (ver el
-reporte crítico).
-
-**Complejidad:** `usar` y `declarar` recorren la lista de nombres una vez, así que son O(n)
-con n el número de símbolos. Como n nunca pasa de `TABLA_MAX` (16), en la práctica está
-acotado. Cada comparación con `strcmp` cuesta O(L) con L el largo del nombre. El espacio
-extra es O(1).
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion14.md
+```
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
