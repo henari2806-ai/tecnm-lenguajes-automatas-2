@@ -115,21 +115,20 @@ int insertar_simbolo(Simbolo *tabla[], unsigned int cubetas, const char *nombre,
 * [ ] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
+**Salida del harness (artesano e IA):**
+```text
+=== AUDITORIA SESION 11 - Tabla hash con encadenamiento ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] hash_djb2("")                      esperado: 5381         obtenido: 5381         OK
+[ 2] hash_djb2("abc")                   esperado: 193485963    obtenido: 193485963    OK
+[ 3] insertar x dos veces               esperado: 0            obtenido: 0            OK
+[ 4] dos claves, una cubeta             esperado: 2            obtenido: 2            OK
+[ 5] offset de beta en cadena           esperado: 4            obtenido: 4            OK
+[ 6] insertar en tabla NULL             esperado: -1           obtenido: -1           OK
 
-**Salida del esqueleto antes de implementar:** (pegar aquí la salida con `FALLA` que
-dio la primera ejecución, antes de escribir el código).
-
-**Nota sobre la casilla de memory leaks:** no la marqué porque el contrato no incluye
-una función para liberar la tabla. El harness crea nodos con malloc y nunca los libera,
-así que una herramienta como AddressSanitizer reportaría fugas. Los accesos al arreglo
-de cubetas sí están protegidos porque el índice sale de `hash % cubetas`, que siempre es
-menor que `cubetas`.
-
-**Complejidad:** `hash_djb2` es O(L), con L el largo del nombre. `insertar_simbolo` es
-O(L + k), con k el largo de la cadena de esa cubeta. En promedio, con buena dispersión y
-pocas colisiones, k es chico y queda casi O(L). En el peor caso, con todos los nombres en
-una cubeta, k = n y queda O(n). El espacio extra es O(1) por inserción (un nodo).
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion11.md
+```
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
