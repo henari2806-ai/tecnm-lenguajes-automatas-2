@@ -169,15 +169,20 @@ long evaluar_expresion(const char *fuente, int *error) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
+**Salida del harness (artesano e IA):**
+```text
+=== AUDITORIA SESION 10 - Mini-evaluador de expresiones (Hito 1) ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] "2+3*4"                            esperado: 14           obtenido: 14           OK
+[ 2] "(2+3)*4"                          esperado: 20           obtenido: 20           OK
+[ 3] "10/0" -> error 1                  esperado: 1            obtenido: 1            OK
+[ 4] "2+" -> error 2                    esperado: 2            obtenido: 2            OK
+[ 5] "  7 "                             esperado: 7            obtenido: 7            OK
+[ 6] "5-10"                             esperado: -5           obtenido: -5           OK
 
-**Memory leaks:** el evaluador no usa malloc, todo vive en la pila, así que no hay
-nada que liberar. El analizador solo avanza el puntero por el texto y se detiene en el
-`'\0'`, por eso no se sale de la cadena.
-
-**Complejidad:** el analizador lee cada carácter una sola vez, así que es O(n) en el
-largo del texto. El espacio extra es O(p), con p la profundidad máxima de paréntesis,
-por la pila de la recursión.
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion10.md
+```
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
