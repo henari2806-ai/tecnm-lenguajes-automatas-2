@@ -107,17 +107,20 @@ int asignar_offset(Simbolo *simbolo, int cursor) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
+**Salida del harness (artesano e IA):**
+```text
+=== AUDITORIA SESION 12 - Registro de simbolo y offsets alineados ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] ancho_de_tipo("int")               esperado: 4            obtenido: 4            OK
+[ 2] ancho_de_tipo("double")            esperado: 8            obtenido: 8            OK
+[ 3] int en cursor 0                    esperado: 4            obtenido: 4            OK
+[ 4] char e int: offset de b            esperado: 4            obtenido: 4            OK
+[ 5] double desde cursor 4              esperado: 8            obtenido: 8            OK
+[ 6] registro NULL                      esperado: -1           obtenido: -1           OK
 
-**Memory leaks:** ninguna de las dos versiones usa malloc, así que no hay nada que
-liberar. La tabla de la IA es un arreglo fijo y el ciclo se detiene en su tamaño.
-
-**Nota sobre el crash:** el harness nunca manda un tipo NULL, por eso la versión de la IA
-sale en verde. Con un tipo NULL sí se cae (ver el reporte crítico).
-
-**Complejidad:** `ancho_de_tipo` compara contra 6 nombres fijos, así que es O(1) respecto
-al número de símbolos (cada comparación recorre el nombre del tipo). `asignar_offset` es
-O(1): una división o una operación de bits. El espacio extra es O(1).
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion12.md
+```
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
