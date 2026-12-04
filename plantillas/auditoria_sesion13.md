@@ -105,19 +105,20 @@ const char *buscar(const Ambito *ambito, const char *nombre) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-**Salida del harness (artesano e IA):** 6/6 pruebas superadas, todas con `OK`.
+**Salida del harness (artesano e IA):**
+```text
+=== AUDITORIA SESION 13 - Pila de ambitos y busqueda jerarquica ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] declarar(&g, "x")                  esperado: 1            obtenido: 1            OK
+[ 2] buscar en el mismo ambito          esperado: global       obtenido: global       OK
+[ 3] buscar subiendo al padre           esperado: global       obtenido: global       OK
+[ 4] shadowing en el hijo               esperado: bloque       obtenido: bloque       OK
+[ 5] tres niveles hasta la raiz         esperado: raiz         obtenido: raiz         OK
+[ 6] nombre no declarado                esperado: (nulo)       obtenido: (nulo)       OK
 
-**Memory leaks:** ninguna de las dos versiones usa malloc, los ámbitos viven en la pila del
-harness, así que no hay nada que liberar.
-
-**Nota sobre el crash:** el harness siempre manda nombres válidos y ámbitos bien armados,
-por eso la versión de la IA sale en verde. Con un nombre NULL en `buscar` sí se cae (ver
-el reporte crítico).
-
-**Complejidad:** `declarar` recorre como máximo 8 nombres, así que es O(1) por estar
-acotado por `AMBITO_MAX`. `buscar` es O(d · k), con d la profundidad de la cadena de
-ámbitos y k ≤ 8 los nombres por ámbito. El espacio extra es O(1) porque el recorrido es
-un ciclo y no una recursión.
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion13.md
+```
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
