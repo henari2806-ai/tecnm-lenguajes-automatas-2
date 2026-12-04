@@ -46,6 +46,12 @@
 * [ ] No existen accesos fuera de límites ni *Memory Leaks*.
 * [ ] La complejidad teórica coincide con la implementada.
 
+**Salida del harness (artesano e IA):**
+```text
+=== AUDITORIA CRITICA: SESION 15 ===
+Ejecutando pruebas de estres... PASO ✅
+```
+
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > 
